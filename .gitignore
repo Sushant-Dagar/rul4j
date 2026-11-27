@@ -1,0 +1,7 @@
+target/
+data/
+models/
+*.db
+.idea/
+*.iml
+.vscode/

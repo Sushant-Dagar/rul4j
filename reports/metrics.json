@@ -1,0 +1,290 @@
+{
+  "flight_conditions": [
+    {
+      "condition": 0,
+      "altitude_kft": 0,
+      "mach": 0,
+      "throttle_resolver_angle": 100,
+      "rows": 103527
+    },
+    {
+      "condition": 1,
+      "altitude_kft": 10,
+      "mach": 0.251,
+      "throttle_resolver_angle": 100,
+      "rows": 28612
+    },
+    {
+      "condition": 2,
+      "altitude_kft": 20,
+      "mach": 0.701,
+      "throttle_resolver_angle": 100,
+      "rows": 28530
+    },
+    {
+      "condition": 3,
+      "altitude_kft": 25,
+      "mach": 0.62,
+      "throttle_resolver_angle": 60,
+      "rows": 28290
+    },
+    {
+      "condition": 4,
+      "altitude_kft": 35,
+      "mach": 0.841,
+      "throttle_resolver_angle": 100,
+      "rows": 28579
+    },
+    {
+      "condition": 5,
+      "altitude_kft": 42,
+      "mach": 0.841,
+      "throttle_resolver_angle": 100,
+      "rows": 47718
+    }
+  ],
+  "data": {
+    "train_rows": 160359,
+    "test_rows": 104897,
+    "train_engines_by_subset": [
+      {
+        "subset": "FD001",
+        "engines": 100,
+        "rows": 20631,
+        "mean_cycles": 206.3
+      },
+      {
+        "subset": "FD002",
+        "engines": 260,
+        "rows": 53759,
+        "mean_cycles": 206.8
+      },
+      {
+        "subset": "FD003",
+        "engines": 100,
+        "rows": 24720,
+        "mean_cycles": 247.2
+      },
+      {
+        "subset": "FD004",
+        "engines": 249,
+        "rows": 61249,
+        "mean_cycles": 246
+      }
+    ],
+    "validation_engines": 142,
+    "sensors_used": ["s2", "s3", "s4", "s6", "s7", "s8", "s9", "s10", "s11", "s12", "s13", "s14", "s15", "s17", "s20", "s21"],
+    "features": 48,
+    "train_windows": 127733,
+    "val_windows": 32626,
+    "test_engines": 707
+  },
+  "config": {
+    "window": 30,
+    "rul_cap": 125,
+    "seed": 42,
+    "forest": {
+      "sample_fraction": 0.5,
+      "features_per_split": 16,
+      "bins": 64,
+      "min_leaf": 5,
+      "max_depth": 16,
+      "trees": 150
+    },
+    "ridge_lambda": 1,
+    "quick": false
+  },
+  "validation_rmse": {
+    "Mean baseline": 41.15,
+    "Ridge regression": 18.43,
+    "Random forest": 13.19
+  },
+  "test": {
+    "Mean baseline": {
+      "ALL": {
+        "rmse": 44.6,
+        "mae": 37.37,
+        "phm08_score": 368712.9,
+        "n": 707
+      },
+      "FD001": {
+        "rmse": 43,
+        "mae": 34.91,
+        "phm08_score": 45784.6,
+        "n": 100
+      },
+      "FD002": {
+        "rmse": 45.95,
+        "mae": 38.55,
+        "phm08_score": 157353.6,
+        "n": 259
+      },
+      "FD003": {
+        "rmse": 42.42,
+        "mae": 35.61,
+        "phm08_score": 42432,
+        "n": 100
+      },
+      "FD004": {
+        "rmse": 44.67,
+        "mae": 37.85,
+        "phm08_score": 123142.8,
+        "n": 248
+      }
+    },
+    "Ridge regression": {
+      "ALL": {
+        "rmse": 17.63,
+        "mae": 14.05,
+        "phm08_score": 4625.4,
+        "n": 707
+      },
+      "FD001": {
+        "rmse": 15.65,
+        "mae": 12.6,
+        "phm08_score": 474.6,
+        "n": 100
+      },
+      "FD002": {
+        "rmse": 17.13,
+        "mae": 14.02,
+        "phm08_score": 1272,
+        "n": 259
+      },
+      "FD003": {
+        "rmse": 17.95,
+        "mae": 14.14,
+        "phm08_score": 1060.4,
+        "n": 100
+      },
+      "FD004": {
+        "rmse": 18.73,
+        "mae": 14.63,
+        "phm08_score": 1818.4,
+        "n": 248
+      }
+    },
+    "Random forest": {
+      "ALL": {
+        "rmse": 13.56,
+        "mae": 9.76,
+        "phm08_score": 2377.3,
+        "n": 707
+      },
+      "FD001": {
+        "rmse": 12.65,
+        "mae": 9.21,
+        "phm08_score": 292.6,
+        "n": 100
+      },
+      "FD002": {
+        "rmse": 13.38,
+        "mae": 9.68,
+        "phm08_score": 791.8,
+        "n": 259
+      },
+      "FD003": {
+        "rmse": 13,
+        "mae": 9.47,
+        "phm08_score": 314.3,
+        "n": 100
+      },
+      "FD004": {
+        "rmse": 14.29,
+        "mae": 10.18,
+        "phm08_score": 978.6,
+        "n": 248
+      }
+    }
+  },
+  "test_error_by_distance_to_failure": {
+    "Ridge regression": [
+      {
+        "cycles_left": "0-29",
+        "engines": 157,
+        "rmse": 13.44,
+        "late_share": 0.637
+      },
+      {
+        "cycles_left": "30-79",
+        "engines": 182,
+        "rmse": 21.86,
+        "late_share": 0.912
+      },
+      {
+        "cycles_left": "80+",
+        "engines": 368,
+        "rmse": 16.85,
+        "late_share": 0.272
+      }
+    ],
+    "Random forest": [
+      {
+        "cycles_left": "0-29",
+        "engines": 157,
+        "rmse": 5.88,
+        "late_share": 0.764
+      },
+      {
+        "cycles_left": "30-79",
+        "engines": 182,
+        "rmse": 15.99,
+        "late_share": 0.714
+      },
+      {
+        "cycles_left": "80+",
+        "engines": 368,
+        "rmse": 14.56,
+        "late_share": 0.345
+      }
+    ]
+  },
+  "top_features": [
+    {
+      "feature": "last_s11",
+      "importance": 0.1625
+    },
+    {
+      "feature": "mean_s11",
+      "importance": 0.136
+    },
+    {
+      "feature": "mean_s17",
+      "importance": 0.1346
+    },
+    {
+      "feature": "mean_s3",
+      "importance": 0.1114
+    },
+    {
+      "feature": "slope_s11",
+      "importance": 0.0763
+    },
+    {
+      "feature": "slope_s14",
+      "importance": 0.0501
+    },
+    {
+      "feature": "mean_s4",
+      "importance": 0.0432
+    },
+    {
+      "feature": "slope_s9",
+      "importance": 0.0427
+    },
+    {
+      "feature": "slope_s4",
+      "importance": 0.0271
+    },
+    {
+      "feature": "last_s9",
+      "importance": 0.0239
+    }
+  ],
+  "timing": {
+    "ridge_seconds": 0.2,
+    "forest_seconds": 4.8,
+    "cores": 2,
+    "total_seconds": 14.7
+  }
+}
